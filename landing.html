@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REStyling Тернопіль - рестайлінг, детейлінг, захист авто</title>
+  <meta name="description" content="Автоцентр REStyling у Тернополі: полірування, кераміка, антигравійна плівка, тонування, вініл, хімчистка, шумоізоляція та підсвітка салону.">
+  <style>
+    :root {
+      --bg: oklch(9% 0.012 255);
+      --surface: oklch(15% 0.014 255);
+      --fg: oklch(96% 0.004 95);
+      --muted: oklch(72% 0.014 255);
+      --border: oklch(31% 0.018 255);
+      --accent: oklch(82% 0.17 92);
+      --metal: oklch(63% 0.018 255);
+      --danger: oklch(62% 0.19 28);
+      --ok: oklch(72% 0.13 145);
+      --font-display: 'Oswald', 'Arial Narrow', 'DIN Condensed', Impact, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); color: var(--fg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--fg);
+      background: var(--bg);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .background-paths {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at var(--mx, 72%) var(--my, 18%), color-mix(in oklch, var(--accent) 18%, transparent), transparent 28rem),
+        radial-gradient(circle at 12% 74%, rgba(255,255,255,.06), transparent 24rem),
+        var(--bg);
+    }
+    .background-paths::before {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 84px 84px,
+        linear-gradient(0deg, rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 84px 84px;
+      mask-image: radial-gradient(circle at 58% 24%, black, transparent 72%);
+      opacity: .5;
+    }
+    .background-paths::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 15%, transparent 0 36%, rgba(5,6,7,.62) 78%),
+        linear-gradient(180deg, rgba(5,6,7,.08), rgba(5,6,7,.72));
+    }
+    .background-paths svg {
+      position: absolute;
+      left: -18%;
+      top: -20%;
+      width: 138%;
+      height: 138%;
+      opacity: .72;
+      transform: rotate(-7deg);
+    }
+    .background-paths path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-width: 1.25;
+      stroke-dasharray: 14 34;
+      vector-effect: non-scaling-stroke;
+      animation: pathTravel 24s linear infinite, pathPulse 7s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 10px rgba(255,214,0,.08));
+    }
+    .background-paths .path-a { stroke: rgba(255,214,0,.62); animation-duration: 22s, 6s; }
+    .background-paths .path-b { stroke: rgba(255,255,255,.22); stroke-width: .9; animation-duration: 30s, 8s; animation-delay: -7s, -2s; }
+    .background-paths .path-c { stroke: rgba(255,214,0,.34); stroke-width: 1.6; animation-duration: 36s, 9s; animation-delay: -12s, -5s; }
+    .background-paths .path-d { stroke: rgba(255,255,255,.14); stroke-width: .8; animation-duration: 28s, 7s; animation-delay: -18s, -3s; }
+    main, footer {
+      position: relative;
+      z-index: 1;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+      image-rendering: auto;
+      backface-visibility: hidden;
+      transform: translateZ(0);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .shell { width: min(1440px, calc(100% - clamp(22px, 4vw, 72px))); margin: 0 auto; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid color-mix(in oklch, var(--border) 82%, transparent);
+      background: color-mix(in oklch, var(--bg) 86%, transparent);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      min-height: 74px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: .85;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .logo .box {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 7px 10px 4px;
+      transform: skew(-10deg);
+      display: inline-block;
+    }
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: clamp(12px, 2vw, 28px);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .links a { padding: 10px 0; }
+    .links a:hover, .links a:focus { color: var(--accent); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .menu-toggle { display: none; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 13px 17px;
+      border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface) 86%, black);
+      color: var(--fg);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: color-mix(in oklch, var(--accent) 65%, var(--border)); }
+    .btn.primary {
+      position: relative;
+      overflow: hidden;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 16px 44px color-mix(in oklch, var(--accent) 22%, transparent);
+    }
+    .btn.primary::after {
+      content: "";
+      position: absolute;
+      inset: -40% auto -40% -60%;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+      transform: skewX(-18deg);
+      animation: buttonSweep 4.5s ease-in-out infinite;
+    }
+    .btn.ghost { background: transparent; }
+    .menu-toggle { display: none; }
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 74px);
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(420px, 1.1fr);
+      gap: clamp(28px, 5vw, 76px);
+      align-items: center;
+      padding: clamp(42px, 7vw, 84px) 0 clamp(32px, 5vw, 64px);
+    }
+    .hero::before {
+      content: "RESTYLING";
+      position: absolute;
+      right: -1vw;
+      top: 4vh;
+      z-index: -1;
+      font-family: var(--font-display);
+      font-size: clamp(72px, 15vw, 230px);
+      line-height: .8;
+      color: transparent;
+      -webkit-text-stroke: 1px color-mix(in oklch, var(--fg) 8%, transparent);
+      opacity: .9;
+      pointer-events: none;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .kicker::before { content: ""; width: 44px; height: 2px; background: var(--accent); }
+    h1, h2, h3 { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .01em; }
+    h1 {
+      margin: 20px 0;
+      max-width: 9.4ch;
+      font-size: clamp(58px, 9.2vw, 142px);
+      line-height: .92;
+      text-wrap: balance;
+    }
+    .lead {
+      max-width: 58ch;
+      color: color-mix(in oklch, var(--fg) 86%, transparent);
+      font-size: clamp(18px, 1.8vw, 23px);
+      line-height: 1.45;
+      margin: 0 0 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface) 74%, transparent);
+    }
+    .trust-strip div { padding: 16px; border-right: 1px solid var(--border); }
+    .trust-strip div:last-child { border-right: 0; }
+    .trust-strip strong { display: block; font-family: var(--font-display); font-size: clamp(28px, 4vw, 42px); line-height: .9; }
+    .trust-strip span { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+    .hero-media {
+      position: relative;
+      min-height: 720px;
+      border: 1px solid var(--border);
+      background: #000;
+      overflow: hidden;
+      box-shadow:
+        0 44px 120px rgba(0,0,0,.42),
+        0 0 0 1px rgba(255,255,255,.03) inset;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 38px), calc(100% - 38px) 100%, 0 100%);
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 720px;
+      object-fit: cover;
+      object-position: 42% 50%;
+      filter: contrast(1.15) saturate(1.05);
+      opacity: .9;
+      animation: heroFloat 12s ease-in-out infinite alternate;
+    }
+    .hero-media::before {
+      content: "";
+      position: absolute;
+      inset: -30% -70%;
+      z-index: 2;
+      background: linear-gradient(112deg, transparent 42%, rgba(255,255,255,.24), transparent 58%);
+      transform: translateX(-34%) skewX(-14deg);
+      animation: photoSweep 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.08) 55%, rgba(0,0,0,.5)),
+        repeating-linear-gradient(112deg, transparent 0 52px, rgba(255,214,0,.16) 52px 55px, transparent 55px 112px);
+    }
+    .hero-badge {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: center;
+      max-width: min(430px, calc(100% - 40px));
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--bg) 84%, transparent);
+      backdrop-filter: blur(16px);
+    }
+    .badge-mark {
+      width: 58px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: var(--font-display);
+      font-size: 26px;
+      transform: skew(-8deg);
+    }
+    .hero-badge p { margin: 0; color: var(--muted); line-height: 1.45; }
+    .hero-badge strong { color: var(--fg); }
+    section { padding: clamp(58px, 9vw, 116px) 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(280px, .48fr);
+      gap: clamp(20px, 5vw, 72px);
+      align-items: end;
+      margin-bottom: 30px;
+    }
+    .section-head h2 {
+      margin: 10px 0 0;
+      font-size: clamp(48px, 8vw, 104px);
+      line-height: .86;
+      max-width: 10ch;
+    }
+    .section-head p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 17px; }
+    .services-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+      gap: 18px;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .service-card {
+      min-height: 154px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(135deg, color-mix(in oklch, var(--surface) 88%, white), color-mix(in oklch, var(--surface) 74%, black));
+      color: var(--fg);
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      transition: transform .22s ease, border-color .22s ease, background .22s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in oklch, var(--accent) 55%, var(--border));
+    }
+    .service-card::before {
+      content: attr(data-index);
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      font-family: var(--font-mono);
+      color: color-mix(in oklch, var(--muted) 42%, transparent);
+      font-size: 12px;
+    }
+    .service-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 35px);
+      line-height: .95;
+      text-transform: uppercase;
+      max-width: 9ch;
+      margin-bottom: 14px;
+    }
+    .service-card span { color: var(--muted); line-height: 1.4; font-size: 14px; }
+    .service-card.is-active { border-color: var(--accent); background: linear-gradient(135deg, color-mix(in oklch, var(--accent) 18%, var(--surface)), var(--surface)); }
+    .service-card .spotlight, .work-card .spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), rgba(255,214,0,.17), transparent 42%);
+      transition: opacity .2s ease;
+    }
+    .service-card:hover .spotlight, .work-card:hover .spotlight { opacity: 1; }
+    .service-card.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+    .service-detail {
+      border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--bg) 72%, black);
+      min-height: 100%;
+      display: grid;
+      grid-template-rows: minmax(240px, 1fr) auto;
+      box-shadow: 0 24px 80px rgba(0,0,0,.28);
+    }
+    .service-detail img { width: 100%; height: 100%; min-height: 250px; object-fit: cover; filter: contrast(1.1) saturate(1.05); }
+    .detail-copy { padding: 22px; }
+    .detail-copy h3 { margin: 0 0 10px; font-size: clamp(34px, 5vw, 54px); line-height: .88; }
+    .detail-copy p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .process {
+      background:
+        linear-gradient(180deg, color-mix(in oklch, var(--surface) 78%, transparent), transparent),
+        var(--bg);
+      border-block: 1px solid var(--border);
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .process-photo { min-height: 620px; border: 1px solid var(--border); overflow: hidden; background: #000; }
+    .process-photo img { width: 100%; height: 100%; min-height: 620px; object-fit: cover; filter: contrast(1.12); }
+    .steps { display: grid; grid-template-rows: repeat(4, 1fr); border: 1px solid var(--border); }
+    .step { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 22px; border-bottom: 1px solid var(--border); background: color-mix(in oklch, var(--surface) 82%, transparent); }
+    .step:last-child { border-bottom: 0; }
+    .step b { font-family: var(--font-display); font-size: 42px; line-height: .9; color: var(--accent); }
+    .step h3 { margin: 0 0 8px; font-size: 30px; line-height: .94; }
+    .step p { margin: 0; color: var(--muted); line-height: 1.48; }
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      grid-auto-rows: minmax(260px, 34vw);
+      max-height: 760px;
+      gap: 14px;
+    }
+    .work-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+      box-shadow: 0 28px 90px rgba(0,0,0,.24);
+    }
+    .work-card:first-child { grid-row: span 2; }
+    .work-card img { width: 100%; height: 100%; object-fit: cover; opacity: .88; filter: contrast(1.12); transition: transform .3s ease; }
+    .work-card:hover img { transform: scale(1.045); }
+    .work-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,.78)); }
+    .work-label {
+      position: absolute;
+      z-index: 2;
+      left: 16px;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .work-label strong { font-family: var(--font-display); font-size: clamp(28px, 4vw, 48px); line-height: .88; text-transform: uppercase; }
+    .work-label span { color: var(--accent); font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+    .advantages {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border: 1px solid var(--border);
+    }
+    .advantage { padding: 22px; border-right: 1px solid var(--border); background: color-mix(in oklch, var(--surface) 74%, transparent); min-height: 210px; }
+    .advantage:last-child { border-right: 0; }
+    .advantage b { display: block; color: var(--accent); font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; margin-bottom: 44px; }
+    .advantage h3 { margin: 0 0 10px; font-size: 28px; line-height: .92; }
+    .advantage p { margin: 0; color: var(--muted); line-height: 1.45; font-size: 14px; }
+    .contact-section {
+      padding-bottom: clamp(44px, 7vw, 88px);
+    }
+    .contact-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, .75fr);
+      border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface) 82%, black);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 40px 120px rgba(0,0,0,.35);
+    }
+    .contact-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(120deg, transparent 0 64%, rgba(255,214,0,.14) 64% 65%, transparent 65%);
+    }
+    .contact-copy { padding: clamp(28px, 5vw, 54px); }
+    .contact-copy h2 { margin: 0 0 16px; font-size: clamp(54px, 8vw, 108px); line-height: .85; max-width: 9ch; }
+    .contact-copy p { color: var(--muted); font-size: 18px; line-height: 1.5; max-width: 54ch; }
+    .contact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+    .contact-item { padding: 16px; border: 1px solid var(--border); background: color-mix(in oklch, var(--bg) 68%, transparent); }
+    .contact-item small { display: block; color: var(--muted); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 8px; }
+    .contact-item strong { font-size: 16px; }
+    .contact-image { min-height: 520px; }
+    .contact-image img { width: 100%; height: 100%; min-height: 520px; object-fit: cover; filter: contrast(1.12); }
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      padding: 14px 16px;
+      border: 1px solid var(--accent);
+      background: color-mix(in oklch, var(--bg) 90%, black);
+      color: var(--fg);
+      font-weight: 800;
+      transform: translateY(24px);
+      opacity: 0;
+      transition: opacity .2s ease, transform .2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes pathTravel {
+      from { stroke-dashoffset: 0; transform: translate3d(-1%, 0, 0); }
+      to { stroke-dashoffset: -960; transform: translate3d(1.2%, -1%, 0); }
+    }
+    @keyframes pathPulse {
+      from { opacity: .28; }
+      to { opacity: .76; }
+    }
+    @keyframes buttonSweep {
+      0%, 52% { transform: translateX(0) skewX(-18deg); opacity: 0; }
+      62% { opacity: .8; }
+      100% { transform: translateX(380%) skewX(-18deg); opacity: 0; }
+    }
+    @keyframes heroFloat {
+      from { transform: scale(1.015) translate3d(-.4%, -.3%, 0); }
+      to { transform: scale(1.06) translate3d(.6%, .4%, 0); }
+    }
+    @keyframes photoSweep {
+      0%, 34% { transform: translateX(-36%) skewX(-14deg); opacity: 0; }
+      48% { opacity: .7; }
+      72%, 100% { transform: translateX(42%) skewX(-14deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 1180px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-media, .hero-media img { min-height: 560px; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .advantages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .advantage { border-bottom: 1px solid var(--border); }
+      .advantage:nth-child(3n) { border-right: 0; }
+    }
+    @media (max-width: 860px) {
+      .nav { grid-template-columns: auto auto; justify-content: space-between; }
+      .links {
+        display: none;
+        grid-column: 1 / -1;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0 0 16px;
+      }
+      .topbar.is-open .links { display: flex; }
+      .menu-toggle { display: inline-flex; width: 46px; padding: 0; }
+      .nav-actions .btn.primary { display: none; }
+      .section-head, .services-wrap, .process-grid, .contact-panel { grid-template-columns: 1fr; }
+      .trust-strip { grid-template-columns: 1fr; }
+      .trust-strip div { border-right: 0; border-bottom: 1px solid var(--border); }
+      .trust-strip div:last-child { border-bottom: 0; }
+      .work-grid { grid-template-columns: 1fr 1fr; max-height: none; grid-auto-rows: minmax(250px, 52vw); }
+      .work-card:first-child { grid-row: span 1; grid-column: span 2; }
+      .advantages { grid-template-columns: 1fr 1fr; }
+      .advantage, .advantage:nth-child(3n) { border-right: 1px solid var(--border); }
+      .advantage:nth-child(2n) { border-right: 0; }
+      .contact-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 22px, 1440px); }
+      h1 { font-size: clamp(52px, 16.4vw, 76px); line-height: .94; max-width: 9ch; }
+      .background-paths svg { width: 190%; height: 145%; left: -54%; top: -14%; }
+      .hero-media, .hero-media img { min-height: 430px; }
+      .hero-badge { grid-template-columns: 1fr; }
+      .service-grid, .work-grid, .advantages { grid-template-columns: 1fr; }
+      .work-card:first-child { grid-column: span 1; }
+      .advantage, .advantage:nth-child(2n), .advantage:nth-child(3n) { border-right: 0; }
+      .process-photo, .process-photo img, .contact-image, .contact-image img { min-height: 380px; }
+      .step { grid-template-columns: 48px 1fr; padding: 18px; }
+      .btn { width: 100%; }
+      .hero-actions { align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-paths" aria-hidden="true">
+    <svg viewBox="0 0 1440 1100" preserveAspectRatio="none">
+      <path class="path-a" d="M-120 160 C 160 60, 320 280, 540 190 S 900 10, 1120 170 1300 360, 1560 250" />
+      <path class="path-b" d="M-80 380 C 130 300, 310 470, 520 390 S 850 210, 1050 360 1270 590, 1520 470" />
+      <path class="path-c" d="M-160 650 C 120 520, 340 770, 590 620 S 980 440, 1190 670 1370 900, 1600 760" />
+      <path class="path-d" d="M120 -80 C 240 160, 150 360, 340 520 S 720 650, 780 900 1040 1080, 1260 1180" />
+      <path class="path-b" d="M520 -120 C 600 110, 520 310, 720 460 S 1080 610, 1130 850 1340 1040, 1560 1160" />
+      <path class="path-a" d="M-120 920 C 160 780, 350 1040, 610 870 S 980 700, 1200 860 1390 1030, 1580 940" />
+    </svg>
+  </div>
+  <header class="topbar" id="topbar">
+    <nav class="nav shell" aria-label="Головна навігація">
+      <a class="logo" href="index.html"><span class="box">RES</span><span>tyling</span></a>
+      <div class="links" id="navLinks">
+        <a href="#services">Послуги</a>
+        <a href="#process">Як працюємо</a>
+        <a href="#works">Роботи</a>
+        <a href="#trust">Переваги</a>
+        <a href="#contact">Контакти</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn primary" href="#services">Переглянути послуги</a>
+        <button class="btn ghost menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero shell" id="hero">
+      <div>
+        <div class="kicker">Тернопіль · вул. Піскова 10</div>
+        <h1>Нове дихання Вашій автівці</h1>
+        <p class="lead">REStyling - автоцентр рестайлінгу, детейлінгу та захисту авто. Поліруємо, бронюємо, тонуємо, змінюємо образ і доводимо деталі до стану, який хочеться розглядати зблизька.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#services">Переглянути послуги</a>
+          <a class="btn" href="cases.html">Дивитись роботи</a>
+        </div>
+        <div class="trust-strip" aria-label="Показники довіри">
+          <div><strong>4.9</strong><span>Google rating</span></div>
+          <div><strong>847</strong><span>відгуків клієнтів</span></div>
+          <div><strong>8k+</strong><span>підписників Instagram</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="mprfw65e-restyling-ref-02.jpg" width="1730" height="3072" decoding="async" fetchpriority="high" alt="Porsche біля автоцентру REStyling з акцентом на диск і фірмовий фасад">
+        <div class="hero-badge">
+          <div class="badge-mark">RS</div>
+          <p><strong>Не просто СТО.</strong> Бокс, де кузов отримує глянець, салон - комфорт, а авто - індивідуальний характер.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell" id="services">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Сервісна зона</div>
+          <h2>Все для вигляду, захисту і тиші</h2>
+        </div>
+        <p>Виберіть послугу, щоб побачити, який результат вона дає. Акцент не на списку робіт, а на тому, що змінюється у відчутті автомобіля.</p>
+      </div>
+      <div class="services-wrap">
+        <div class="service-grid" id="serviceGrid"></div>
+        <article class="service-detail" id="serviceDetail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Як ми працюємо</div>
+            <h2>Чистий процес замість випадкового ремонту</h2>
+          </div>
+          <p>Рестайлінг тримається на підготовці: правильне світло, чиста поверхня, контроль матеріалів і уважна робота з кожною кромкою.</p>
+        </div>
+        <div class="process-grid">
+          <div class="process-photo">
+            <img src="mprfw65z-restyling-ref-05.jpg" width="2304" height="3072" loading="lazy" decoding="async" alt="Підготовка кузова до захисту плівкою в автоцентрі REStyling">
+          </div>
+          <div class="steps">
+            <article class="step"><b>01</b><div><h3>Огляд авто</h3><p>Фіксуємо стан кузова, салону, скла, фар і зон ризику перед підбором робіт.</p></div></article>
+            <article class="step"><b>02</b><div><h3>Підготовка</h3><p>Мийка, знежирення, світлова перевірка, локальна корекція поверхні.</p></div></article>
+            <article class="step"><b>03</b><div><h3>Матеріал</h3><p>Плівка, кераміка, тонування або вініл підбираються під задачу і стиль авто.</p></div></article>
+            <article class="step"><b>04</b><div><h3>Фінальний контроль</h3><p>Перевіряємо блиск, стики, прозорість, посадку і чистоту перед видачею.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell" id="works">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Роботи / кейси</div>
+          <h2>Крупні деталі, реальні авто, видимий результат</h2>
+        </div>
+        <p>Без штучних рендерів: фасад, бокс, полірування, глянець, салон і деталі з реальних матеріалів REStyling.</p>
+      </div>
+      <div class="work-grid">
+        <a class="work-card" href="cases.html">
+          <img src="mprfw66c-restyling-ref-06.jpg" width="3072" height="2304" loading="lazy" decoding="async" alt="Темний автомобіль у чистому боксі REStyling після детейлінгу">
+          <div class="work-label"><strong>Глянець капота</strong><span>полірування</span></div>
+        </a>
+        <a class="work-card" href="cases.html">
+          <img src="mprfw657-restyling-ref-01.jpg" width="1284" height="2282" loading="lazy" decoding="async" alt="Салон BMW з підсвіткою після робіт REStyling">
+          <div class="work-label"><strong>Бокс</strong><span>детейлинг</span></div>
+        </a>
+        <a class="work-card" href="cases.html">
+          <img src="mprfw67n-restyling-ref-14.jpg" alt="Кермо Audi та деталі салону">
+          <div class="work-label"><strong>Салон</strong><span>комфорт</span></div>
+        </a>
+        <a class="work-card" href="cases.html">
+          <img src="mprfw65p-restyling-ref-03.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Фасад автоцентру REStyling">
+          <div class="work-label"><strong>Місце</strong><span>Тернопіль</span></div>
+        </a>
+        <a class="work-card" href="cases.html">
+          <img src="mprfw65e-restyling-ref-02.jpg" width="1730" height="3072" loading="lazy" decoding="async" alt="Крупний план диска Porsche біля REStyling">
+          <div class="work-label"><strong>Захист</strong><span>кераміка</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="shell" id="trust">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Чому приїжджають</div>
+          <h2>Автоцентр, де деталь має значення</h2>
+        </div>
+        <p>REStyling виглядає як робочий гараж високого рівня: без зайвого пафосу, але з чистою дисципліною процесу.</p>
+      </div>
+      <div class="advantages">
+        <article class="advantage"><b>01</b><h3>Акуратність</h3><p>Робота з кромками, стиками, оптикою і салоном без поспіху.</p></article>
+        <article class="advantage"><b>02</b><h3>Досвід</h3><p>Складні авто, темні лаки, вініл, тонування і захисні задачі.</p></article>
+        <article class="advantage"><b>03</b><h3>Матеріали</h3><p>Плівка, покриття і тонування підбираються під реальну експлуатацію.</p></article>
+        <article class="advantage"><b>04</b><h3>Захист</h3><p>ЛКП, скло, фари і салон отримують довший ресурс і простіший догляд.</p></article>
+        <article class="advantage"><b>05</b><h3>Деталі</h3><p>Фінальний вигляд збирається з дрібниць: блиск, чистота, світло, посадка.</p></article>
+      </div>
+    </section>
+
+    <section class="contact-section shell" id="contact">
+      <div class="contact-panel">
+        <div class="contact-copy">
+          <div class="kicker">Контакт</div>
+          <h2>Заїдьте на огляд</h2>
+          <p>Покажемо матеріали, оцінимо стан авто і підберемо послуги під вашу задачу: захист, зміна стилю, чистота салону або комплексний рестайлінг.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="tel:+380978510555">Подзвонити</a>
+            <a class="btn" href="https://www.instagram.com/restyling.ternopil/" rel="noreferrer">Instagram</a>
+            <button class="btn ghost" id="copyPhone">Скопіювати номер</button>
+          </div>
+          <div class="contact-list">
+            <div class="contact-item"><small>Адреса</small><strong>Тернопіль, вул. Піскова 10</strong></div>
+            <div class="contact-item"><small>Телефон</small><strong>+38 097 851 05 55</strong></div>
+            <div class="contact-item"><small>Instagram</small><strong>@restyling.ternopil</strong></div>
+            <div class="contact-item"><small>Довіра</small><strong>Google 4.9 · 847 відгуків</strong></div>
+          </div>
+        </div>
+        <div class="contact-image">
+          <img src="mprfw66c-restyling-ref-06.jpg" width="3072" height="2304" loading="lazy" decoding="async" alt="Авто у світлому боксі REStyling після робіт">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Номер скопійовано</div>
+  <script>
+    const restylingServices = [
+      { title: 'Полірування', text: 'Повертає глибину кольору, прибирає дрібні ризики і відкриває мокрий блиск кузова.', img: 'mprfw66c-restyling-ref-06.jpg', detail: 'Для авто з тьмяним лаком, павутинкою від мийок або підготовкою перед керамікою.' },
+      { title: 'Кераміка', text: 'Дає гідрофобний ефект, простіший догляд і щільніший блиск після полірування.', img: 'mprfw65e-restyling-ref-02.jpg', detail: 'Працює як фінальний захисний шар для кузова, дисків і деталей екстер’єру.' },
+      { title: 'Антигравійна плівка', text: 'Захищає капот, бампер, крила, дзеркала і зони, які першими ловлять каміння.', img: 'mprfw65z-restyling-ref-05.jpg', detail: 'Оптимально для нових авто, трасових пробігів і збереження вартості автомобіля.' },
+      { title: 'Бронь лобового', text: 'Додатковий шар для скла проти дрібного абразиву, піску і частих трасових ризиків.', img: 'mprfw67p-restyling-ref-15.jpg', detail: 'Актуально для щоденних поїздок і швидких трасових маршрутів.' },
+      { title: 'Тонування', text: 'Комфорт у салоні, приватність і більш зібраний вигляд автомобіля.', img: 'mprfw66t-restyling-ref-10.jpg', detail: 'Підбір прозорості без темного випадкового ефекту: авто має виглядати чисто.' },
+      { title: 'Зміна кольору / вініл', text: 'Новий характер кузова без фарбування: мат, глянець, акценти, часткові зони.', img: 'mprfw65z-restyling-ref-05.jpg', detail: 'Підходить для повного restyle або точкових акцентів на кузові.' },
+      { title: 'Хімчистка', text: 'Салон повертається до чистого стану: тканина, пластик, шкіра, важкі зони.', img: 'mprfw67n-restyling-ref-14.jpg', detail: 'Не декоративна послуга, а відновлення відчуття авто зсередини.' },
+      { title: 'Шумоізоляція', text: 'Менше дороги і вібрацій у салоні, більше комфорту в щоденній їзді.', img: 'mprfw657-restyling-ref-01.jpg', detail: 'Працює для дверей, арок, багажника та зон, де авто звучить порожньо.' },
+      { title: 'Підсвітка салону', text: 'Атмосфера без колгоспу: лінії світла, які підтримують інтер’єр.', img: 'mprfw657-restyling-ref-01.jpg', detail: 'Додає характер салону і працює як вечірній акцент.' },
+      { title: 'Тонування фар', text: 'Акуратний темний акцент для оптики без перевантаження зовнішнього вигляду.', img: 'mprfw65e-restyling-ref-02.jpg', detail: 'Коли потрібно зібрати передню або задню частину авто в один стиль.' }
+    ];
+
+    const grid = document.getElementById('serviceGrid');
+    const detail = document.getElementById('serviceDetail');
+    function renderDetail(index) {
+      const item = restylingServices[index];
+      detail.innerHTML = `<img src="${item.img}" loading="lazy" decoding="async" alt="${item.title} у REStyling"><div class="detail-copy"><h3>${item.title}</h3><p>${item.detail}</p></div>`;
+      [...grid.children].forEach((card, cardIndex) => card.classList.toggle('is-active', cardIndex === index));
+    }
+    restylingServices.forEach((item, index) => {
+      const card = document.createElement('button');
+      card.className = 'service-card';
+      card.type = 'button';
+      card.dataset.index = String(index + 1).padStart(2, '0');
+      card.innerHTML = `<i class="spotlight" aria-hidden="true"></i><strong>${item.title}</strong><span>${item.text}</span>`;
+      card.addEventListener('click', () => renderDetail(index));
+      grid.appendChild(card);
+    });
+    renderDetail(0);
+
+    document.querySelectorAll('section, .service-card, .work-card, .advantage, .contact-panel').forEach((element, index) => {
+      element.classList.add('reveal');
+      element.style.transitionDelay = `${Math.min(index * 24, 220)}ms`;
+    });
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+
+    document.querySelectorAll('.work-card').forEach((card) => {
+      const light = document.createElement('i');
+      light.className = 'spotlight';
+      light.setAttribute('aria-hidden', 'true');
+      card.appendChild(light);
+    });
+    document.querySelectorAll('.service-card, .work-card').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--sx', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--sy', `${event.clientY - rect.top}px`);
+      });
+    });
+    window.addEventListener('pointermove', (event) => {
+      document.body.style.setProperty('--mx', `${(event.clientX / window.innerWidth) * 100}%`);
+      document.body.style.setProperty('--my', `${(event.clientY / window.innerHeight) * 100}%`);
+    }, { passive: true });
+
+    const topbar = document.getElementById('topbar');
+    const menuToggle = document.getElementById('menuToggle');
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      topbar.classList.toggle('is-open', !expanded);
+    });
+    document.querySelectorAll('#navLinks a').forEach((link) => {
+      link.addEventListener('click', () => {
+        topbar.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const toast = document.getElementById('toast');
+    document.getElementById('copyPhone').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('+380978510555');
+        toast.classList.add('show');
+        window.setTimeout(() => toast.classList.remove('show'), 1800);
+      } catch {
+        window.location.href = 'tel:+380978510555';
+      }
+    });
+  </script>
+</body>
+</html>

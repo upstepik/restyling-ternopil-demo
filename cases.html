@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REStyling роботи та кейси</title>
+  <style>
+    :root {
+      --bg: oklch(9% 0.012 255);
+      --surface: oklch(15% 0.014 255);
+      --fg: oklch(96% 0.004 95);
+      --muted: oklch(72% 0.014 255);
+      --border: oklch(31% 0.018 255);
+      --accent: oklch(82% 0.17 92);
+      --font-display: 'Oswald', 'Arial Narrow', 'DIN Condensed', Impact, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); color: var(--fg); }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at 18% 0, color-mix(in oklch, var(--accent) 13%, transparent), transparent 26rem),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 76px 76px,
+        var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .shell { width: min(1440px, calc(100% - clamp(22px, 4vw, 72px))); margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: .85;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    .logo .box { background: var(--accent); color: var(--bg); padding: 7px 10px 4px; transform: skew(-10deg); display: inline-block; }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .btn, .filter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface) 86%, black);
+      color: var(--fg);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    }
+    .btn.primary, .filter.is-active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, .58fr);
+      gap: clamp(24px, 5vw, 72px);
+      align-items: end;
+      padding: clamp(44px, 8vw, 92px) 0 28px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .kicker::before { content: ""; width: 44px; height: 2px; background: var(--accent); }
+    h1, h2, h3 { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .01em; }
+    h1 {
+      margin: 18px 0 0;
+      max-width: 10ch;
+      font-size: clamp(62px, 10vw, 150px);
+      line-height: .82;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.55; }
+    .filters {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 14px 0;
+      border-block: 1px solid var(--border);
+      background: color-mix(in oklch, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+      padding: 26px 0 clamp(54px, 8vw, 96px);
+    }
+    .case-card {
+      grid-column: span 4;
+      position: relative;
+      min-height: 340px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: #000;
+      isolation: isolate;
+    }
+    .case-card.wide { grid-column: span 8; }
+    .case-card.tall { min-height: 540px; }
+    .case-card img {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      object-fit: cover;
+      opacity: .88;
+      filter: contrast(1.14) saturate(1.05);
+      transition: transform .3s ease, opacity .3s ease;
+    }
+    .case-card:hover img { transform: scale(1.045); opacity: .98; }
+    .case-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, transparent 25%, rgba(0,0,0,.82)),
+        linear-gradient(112deg, transparent 0 68%, rgba(255,214,0,.18) 68% 69%, transparent 69%);
+      pointer-events: none;
+    }
+    .case-copy {
+      position: absolute;
+      z-index: 2;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      display: grid;
+      gap: 9px;
+    }
+    .case-copy small {
+      width: fit-content;
+      padding: 6px 8px;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .case-copy h2 { margin: 0; font-size: clamp(30px, 4vw, 58px); line-height: .86; max-width: 12ch; }
+    .case-copy p { margin: 0; color: var(--muted); line-height: 1.4; max-width: 42ch; }
+    .case-card.is-hidden { display: none; }
+    .contact-strip {
+      margin-bottom: clamp(38px, 6vw, 72px);
+      border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface) 78%, black);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      padding: clamp(20px, 4vw, 34px);
+    }
+    .contact-strip h2 { margin: 0; font-size: clamp(38px, 7vw, 82px); line-height: .86; }
+    .contact-strip p { margin: 10px 0 0; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 1040px) {
+      .hero { grid-template-columns: 1fr; }
+      .case-card, .case-card.wide { grid-column: span 6; }
+      .case-card.tall { min-height: 420px; }
+      .contact-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 22px, 1440px); }
+      header { align-items: flex-start; flex-direction: column; }
+      .nav-actions { justify-content: flex-start; width: 100%; }
+      .btn { flex: 1 1 180px; }
+      .gallery { grid-template-columns: 1fr; }
+      .case-card, .case-card.wide { grid-column: span 1; min-height: 380px; }
+      .filter { flex: 1 1 calc(50% - 10px); }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <a class="logo" href="index.html"><span class="box">RES</span><span>tyling</span></a>
+    <div class="nav-actions">
+      <a class="btn" href="landing.html">На головну</a>
+      <a class="btn primary" href="landing.html#services">Послуги</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell">
+      <div>
+        <div class="kicker">Роботи REStyling</div>
+        <h1>До / після видно у деталях</h1>
+      </div>
+      <p>Галерея побудована на реальних кадрах автоцентру: бокс, фасад, полірований лак, салон, захист плівкою, мокрий глянець і фірмовий жовтий акцент.</p>
+    </section>
+
+    <section class="filters" aria-label="Фільтр робіт">
+      <div class="filter-row shell">
+        <button class="filter is-active" type="button" data-filter="all">Усі</button>
+        <button class="filter" type="button" data-filter="gloss">Глянець</button>
+        <button class="filter" type="button" data-filter="protection">Захист</button>
+        <button class="filter" type="button" data-filter="exterior">Екстер'єр</button>
+        <button class="filter" type="button" data-filter="interior">Інтер'єр</button>
+        <button class="filter" type="button" data-filter="process">Процес</button>
+      </div>
+    </section>
+
+    <section class="gallery shell" id="gallery" aria-live="polite">
+      <article class="case-card wide tall" data-tags="gloss exterior">
+        <img src="mprfw66c-restyling-ref-06.jpg" width="3072" height="2304" loading="lazy" decoding="async" alt="Темний автомобіль у боксі REStyling після детейлінгу">
+        <div class="case-copy"><small>Полірування</small><h2>Темний капот під світлом</h2><p>Відбиття ліній світла показує глибину лаку після корекції та підготовки.</p></div>
+      </article>
+      <article class="case-card" data-tags="exterior place">
+        <img src="mprfw65p-restyling-ref-03.jpg" alt="Фасад автоцентру REStyling">
+        <div class="case-copy"><small>Місце</small><h2>Фасад на Пісковій</h2><p>Реальна локація з графітово-жовтим брендингом REStyling.</p></div>
+      </article>
+      <article class="case-card" data-tags="exterior gloss">
+        <img src="mprfw65e-restyling-ref-02.jpg" width="1730" height="3072" loading="lazy" decoding="async" alt="Porsche біля фасаду REStyling">
+        <div class="case-copy"><small>Restyle</small><h2>Porsche біля боксу</h2><p>Передня частина, номерна рамка і фірмова геометрія бренду в одному кадрі.</p></div>
+      </article>
+      <article class="case-card" data-tags="protection process">
+        <img src="mprfw65z-restyling-ref-05.jpg" width="2304" height="3072" loading="lazy" decoding="async" alt="Підготовка кузова до захисту плівкою">
+        <div class="case-copy"><small>Плівка</small><h2>Захист капота</h2><p>Процес оклейки з контролем кромок і чистоти поверхні.</p></div>
+      </article>
+      <article class="case-card wide" data-tags="gloss exterior">
+        <img src="mprfw657-restyling-ref-01.jpg" width="1284" height="2282" loading="lazy" decoding="async" alt="Салон BMW після робіт REStyling">
+        <div class="case-copy"><small>Детейлинг</small><h2>Чорний глянець у боксі</h2><p>Темний лак добре показує якість світла, підготовки і фінального фінішу.</p></div>
+      </article>
+      <article class="case-card" data-tags="interior">
+        <img src="mprfw67n-restyling-ref-14.jpg" alt="Деталі салону Audi">
+        <div class="case-copy"><small>Салон</small><h2>Audi деталі</h2><p>Кермо, пластик, фактура і чистота контакту водія з авто.</p></div>
+      </article>
+      <article class="case-card" data-tags="protection gloss">
+        <img src="mprfw67o-restyling-ref-13.jpg" alt="Краплі води на Range Rover після захисту">
+        <div class="case-copy"><small>Кераміка</small><h2>Вода збирається в краплі</h2><p>Гідрофобний ефект на темній поверхні після захисного покриття.</p></div>
+      </article>
+      <article class="case-card tall" data-tags="process">
+        <img src="mprfw65z-restyling-ref-05.jpg" width="2304" height="3072" loading="lazy" decoding="async" alt="Підготовка авто до фарбування або оклейки">
+        <div class="case-copy"><small>Підготовка</small><h2>Маскування кузова</h2><p>Технічний етап, який не видно після видачі, але він визначає результат.</p></div>
+      </article>
+      <article class="case-card" data-tags="exterior gloss">
+        <img src="mprfw67p-restyling-ref-15.jpg" alt="Білий BMW з номерною рамкою REStyling">
+        <div class="case-copy"><small>Фініш</small><h2>BMW після робіт</h2><p>Чистий фронт, рівне світло і фірмова рамка після видачі.</p></div>
+      </article>
+      <article class="case-card" data-tags="interior gloss">
+        <img src="mprfw66p-restyling-ref-07.jpg" alt="Автомобіль з нічною підсвіткою">
+        <div class="case-copy"><small>Підсвітка</small><h2>Нічний акцент</h2><p>Світло в салоні і навколо авто без м'якого салонного настрою.</p></div>
+      </article>
+      <article class="case-card wide" data-tags="exterior">
+        <img src="mprfw67p-restyling-ref-16.jpg" alt="Червоний автомобіль біля автоцентру">
+        <div class="case-copy"><small>Екстер'єр</small><h2>Колір як характер</h2><p>Яскравий кузов і темні елементи створюють виразний restyle-образ.</p></div>
+      </article>
+    </section>
+
+    <section class="contact-strip shell">
+      <div>
+        <h2>Потрібен такий результат?</h2>
+        <p>Тернопіль, вул. Піскова 10 · +38 097 851 05 55 · Instagram @restyling.ternopil</p>
+      </div>
+      <a class="btn primary" href="tel:+380978510555">Подзвонити</a>
+    </section>
+  </main>
+
+  <script>
+    const filterButtons = [...document.querySelectorAll('.filter')];
+    const cards = [...document.querySelectorAll('.case-card')];
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach((item) => item.classList.toggle('is-active', item === button));
+        cards.forEach((card) => {
+          const tags = card.dataset.tags.split(' ');
+          card.classList.toggle('is-hidden', filter !== 'all' && !tags.includes(filter));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
